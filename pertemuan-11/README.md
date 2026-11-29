@@ -1,52 +1,25 @@
-## Tujuan pertemuan 10
+# Pertemuan 11 - Integrasi PHP dan MySQL
 
-- Menyalin database dari pertemuan sebelumnya.
-- Menggunakan HeidiSQL sebagai pengganti phpMyAdmin.
-- Mengekspor struktur dan data database ke dalam file SQL.
+## 1. Persiapan
+- Menyiapkan Laragon, HeidiSQL, dan VS Code.
 
-Informasi Database
+## 2. Database
+- Membuat database dan tabel menggunakan HeidiSQL.
 
-- Nama database: "db_pwd_2611500016"
-- Nama tabel: "tbl_kontak_2611500016"
-- Jumlah atribut: 9
+## 3. Koneksi Database
+- Membuat file koneksi.php untuk menghubungkan PHP dengan MySQL.
 
-Struktur Tabel
+## 4. Pengambilan Data
+- Menggunakan perintah SELECT untuk mengambil data dari tabel.
 
-Tabel "tbl_kontak_2611500016" memiliki atribut:
+## 5. Menampilkan Data
+ - Menampilkan data database ke halaman website menggunakan PHP.
 
-1. "id"
-2. "nama"
-3. "email"
-4. "semester"
-5. "tanggal"
-6. "jenis_pesan"
-7. "minat"
-8. "prodi"
-9. "pesan"
+## 6. Pengujian
+- Memastikan koneksi database dan tampilan data berjalan dengan baik.
 
-Proses Pengerjaan
+## 7. Ekspor Database
+- Mengekspor database menjadi file SQL melalui HeidiSQL.
 
-1. Membuka Laragon dan menjalankan MySQL.
-2. Membuka HeidiSQL dan menghubungkan ke database.
-3. Memeriksa database dan tabel "tbl_kontak_2611500016".
-4. Memasukkan data awal ke dalam tabel.
-5. Memeriksa data menggunakan perintah "SELECT".
-6. Mengekspor struktur dan data database ke file SQL.
-
-Hasil Ekspor
-
-File hasil ekspor:
-"db_pwd_2611500016.sql"
-
-File tersebut berisi perintah "CREATE TABLE" dan "INSERT INTO" untuk struktur serta data tabel.
-
-Pengujian
-
-- Database berhasil dibuka melalui HeidiSQL.
-- Tabel berhasil ditampilkan.
-- Data berhasil dimasukkan dan diperiksa.
-- File SQL berhasil diekspor dan diperiksa melalui Visual Studio Code.
-
-Kesimpulan
-
-Pengerjaan P10 berhasil dilakukan menggunakan HeidiSQL. Struktur dan data database telah diekspor ke dalam file SQL sebagai dokumentasi dan cadangan database.
+## 8. Kesimpulan
+- PHP berhasil dihubungkan dengan MySQL menggunakan MySQLi.
