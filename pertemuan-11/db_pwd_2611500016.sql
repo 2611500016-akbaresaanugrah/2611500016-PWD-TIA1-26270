@@ -1,0 +1,1 @@
+SELECT * FROM tbl_kontak_2611500016;
