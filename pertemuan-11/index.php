@@ -3,6 +3,29 @@
 session_start();
 
 require_once("fungsi.php");
+require_once("koneksi.php");
+
+// Mengambil data kontak dari database
+$sql = "SELECT * FROM tbl_kontak_2611500016";
+
+// Menjalankan query
+$hasil = mysqli_query($koneksi, $sql);
+
+// Memeriksa keberhasilan query
+if (!$hasil) {
+    die("Kueri SELECT gagal dijalankan.");
+}
+
+// Mengambil hasil query
+$dataKontak = [];
+
+while ($baris = mysqli_fetch_assoc($hasil)) {
+    $dataKontak[] = $baris;
+}
+
+echo "<pre>";
+var_dump($dataKontak);
+echo "</pre>";
 
 // P9: Memproses data formulir dan menyimpannya ke dalam session.
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
