@@ -23,3 +23,13 @@
 - Pengujian akses halaman menghasilkan HTTP 200.
 - [koneksi.php](koneksi.php) menggunakan database `db_pwd_2611500016` dan charset `utf8mb4`.
 - Berkas P11 tidak dimodifikasi.
+
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+
+- Basis data `db_pwd_2611500016` tersedia pada MySQL.
+- Tabel `tbl_kontak_2611500016` tersedia pada database tersebut.
+- Struktur tabel diverifikasi melalui MySQL CLI.
+- Kolom `id` bertipe `int`, merupakan primary key, dan memiliki `AUTO_INCREMENT`.
+- Kolom data: `nama` varchar(50), `email` varchar(255), `semester` tinyint, `tanggal` date,
+  `jenis_pesan` varchar(20), `minat` varchar(50), `prodi` varchar(2), dan `pesan` varchar(300).
+- Jumlah data awal pada tabel adalah 4 record.
