@@ -82,3 +82,8 @@
 
 - Statement INSERT disiapkan menggunakan `mysqli_prepare()`.
 - Kegagalan persiapan menyimpan pesan kesalahan dan old input ke session.
+
+## E.3 Binding Parameter
+
+- Delapan parameter diikat dengan urutan tipe `ssisssss`.
+- Semester menggunakan tipe integer `i`; tujuh parameter lainnya menggunakan tipe string `s`.
