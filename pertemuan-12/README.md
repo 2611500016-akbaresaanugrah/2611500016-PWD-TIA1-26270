@@ -33,3 +33,8 @@
 - Kolom data: `nama` varchar(50), `email` varchar(255), `semester` tinyint, `tanggal` date,
   `jenis_pesan` varchar(20), `minat` varchar(50), `prodi` varchar(2), dan `pesan` varchar(300).
 - Jumlah data awal pada tabel adalah 4 record.
+
+## D.1 Session pada Halaman Utama
+
+- `session_start()` ditulis pada bagian awal `index.php`, sebelum pemanggilan berkas dan keluaran HTML.
+- Session digunakan untuk menyimpan pesan flash dan old input P12.
