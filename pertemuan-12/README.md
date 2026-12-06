@@ -114,3 +114,13 @@
 - Pengujian POST valid menampilkan flash success dan menambah satu record baru.
 - Pengujian POST invalid menampilkan pesan kesalahan dan mempertahankan nama lama.
 - Jumlah record pada akhir pengujian adalah 6.
+
+## G Penugasan Pertemuan 12
+
+- Pemrosesan dan validasi POST diterapkan dengan PHP.
+- Normalisasi teks dan pilihan checkbox diterapkan.
+- Penyimpanan dilakukan menggunakan MySQLi Prepared Statement.
+- PRG, flash message, dan old input diterapkan.
+- Keluaran HTML diamankan menggunakan `bersihkan()` dan `htmlspecialchars()`.
+- Data berhasil disimpan ditampilkan kembali melalui operasi READ.
+- Basis data diekspor ke `db_pwd_2611500016.sql` setelah pengujian CREATE.
