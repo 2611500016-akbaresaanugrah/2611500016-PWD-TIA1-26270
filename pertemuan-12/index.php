@@ -23,34 +23,10 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
     $dataKontak[] = $baris;
 }
 
-// P9: Memproses data formulir dan menyimpannya ke dalam session.
+// P12: Mengambil dan memvalidasi data formulir.
+$errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-  $nama = trim((string) ($_POST["nama"] ?? ""));
-  $email = trim((string) ($_POST["email"] ?? ""));
-  $semesterForm = trim((string) ($_POST["semester"] ?? ""));
-  $tanggal = trim((string) ($_POST["tanggal"] ?? ""));
-  $jenisPesan = trim((string) ($_POST["jenis_pesan"] ?? ""));
-  $minat = $_POST["minat"] ?? [];
-  $prodi = trim((string) ($_POST["prodi"] ?? ""));
-  $pesan = trim((string) ($_POST["pesan"] ?? ""));
-
-  if (!is_array($minat)) {
-    $minat = [];
-  }
-
-  $_SESSION["form_data"] = [
-    "nama" => $nama,
-    "email" => $email,
-    "semester" => $semesterForm,
-    "tanggal" => $tanggal,
-    "jenis_pesan" => $jenisPesan,
-    "minat" => $minat,
-    "prodi" => $prodi,
-    "pesan" => $pesan,
-  ];
-
-  header("Location: index.php#contact");
-  exit;
+  // Pemrosesan data formulir dilakukan di dalam blok ini.
 }
 
 // P6: PHP dasar dan pemrograman sisi peladen

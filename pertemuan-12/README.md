@@ -38,3 +38,8 @@
 
 - `session_start()` ditulis pada bagian awal `index.php`, sebelum pemanggilan berkas dan keluaran HTML.
 - Session digunakan untuk menyimpan pesan flash dan old input P12.
+
+## D.2 Pemeriksaan Metode POST
+
+- Pemrosesan formulir menggunakan `$_SERVER["REQUEST_METHOD"] === "POST"`.
+- Pengaksesan halaman melalui GET tidak menjalankan pemrosesan formulir.
