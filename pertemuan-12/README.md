@@ -59,3 +59,9 @@
 - Jenis pesan hanya menerima `pertanyaan` atau `saran`.
 - Program studi hanya menerima `SI` atau `TI`.
 - Pesan wajib diisi dan maksimal 300 karakter.
+
+## D.5 Pengolahan Checkbox
+
+- Nilai checkbox diterima sebagai larik.
+- Hanya pilihan `HTML` dan `CSS` yang diterima.
+- Minimal satu topik yang diminati harus dipilih.
