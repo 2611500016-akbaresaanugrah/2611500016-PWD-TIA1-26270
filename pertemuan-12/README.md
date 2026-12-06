@@ -97,3 +97,9 @@
 ## E.5 Penutupan Statement
 
 - `mysqli_stmt_close()` dipanggil setelah eksekusi dan pemeriksaan hasil statement selesai.
+
+## E.6 Pengujian Penyimpanan INSERT
+
+- Pengujian valid menggunakan data lengkap menghasilkan satu record baru pada `tbl_kontak_2611500016`.
+- Record pengujian memiliki `id` 5 dan nilai sesuai dengan POST yang dikirim.
+- Jumlah record berubah dari 4 menjadi 5; data praktikum tidak dihapus.
