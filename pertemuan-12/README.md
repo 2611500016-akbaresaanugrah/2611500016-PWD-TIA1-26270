@@ -49,3 +49,13 @@
 - Nilai teks formulir diambil melalui `$_POST`.
 - Nilai dinormalisasi menggunakan `trim()` pada awal dan akhir teks.
 - Nilai non-teks diproses sebagai string kosong.
+
+## D.4 Validasi Sisi Peladen
+
+- Nama divalidasi panjangnya 3 sampai 50 karakter.
+- Email diperiksa dengan `FILTER_VALIDATE_EMAIL`.
+- Semester harus berupa bilangan bulat dari 1 sampai 14.
+- Tanggal diverifikasi menggunakan format dan `checkdate()`.
+- Jenis pesan hanya menerima `pertanyaan` atau `saran`.
+- Program studi hanya menerima `SI` atau `TI`.
+- Pesan wajib diisi dan maksimal 300 karakter.
