@@ -87,3 +87,9 @@
 
 - Delapan parameter diikat dengan urutan tipe `ssisssss`.
 - Semester menggunakan tipe integer `i`; tujuh parameter lainnya menggunakan tipe string `s`.
+
+## E.4 Eksekusi Statement
+
+- Statement dijalankan menggunakan `mysqli_stmt_execute()`.
+- Keberhasilan menyimpan pesan sukses ke session.
+- Kegagalan menyimpan pesan gagal serta old input ke session.
