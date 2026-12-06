@@ -1,1 +1,16 @@
-# pertemuan-12
+# Pertemuan 12 - CRUD CREATE dengan MySQLi Prepared Statement
+
+## Kondisi Awal P12
+
+- Direktori P12 berada di `C:\laragon\www\pwd\ti1a\2611500016-PWD-TIA1-26270\pertemuan-12`.
+- Direktori P11 tetap digunakan sebagai artefak acuan dan tidak diubah.
+- Seluruh berkas aplikasi P11 yang diperlukan telah tersalin ke P12.
+- Berkas P11 dan P12 identik untuk `index.php`, `koneksi.php`, `fungsi.php`, `script.js`, `style.css`, dan `db_pwd_2611500016.sql`.
+- Aplikasi P12 dapat diakses melalui `http://localhost/pwd/ti1a/2611500016-PWD-TIA1-26270/pertemuan-12/`.
+- Layanan Apache dan MySQL pada Laragon aktif.
+- Profil, navigasi, formulir Kontak, dan penyajian data kontak tetap dapat ditampilkan.
+- Database yang digunakan adalah `db_pwd_2611500016`.
+- Tabel yang digunakan adalah `tbl_kontak_2611500016`.
+- Struktur tabel memiliki sembilan atribut: `id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`.
+- `id` merupakan primary key dengan `AUTO_INCREMENT`.
+- Pemeriksaan awal menemukan empat record pada tabel kontak.
