@@ -77,3 +77,8 @@
 - Kueri INSERT diarahkan ke tabel `tbl_kontak_2611500016`.
 - Delapan kolom data disiapkan dengan delapan placeholder `?`.
 - Kolom `id` tidak disertakan karena menggunakan `AUTO_INCREMENT`.
+
+## E.2 Persiapan Prepared Statement
+
+- Statement INSERT disiapkan menggunakan `mysqli_prepare()`.
+- Kegagalan persiapan menyimpan pesan kesalahan dan old input ke session.
