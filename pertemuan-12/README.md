@@ -93,3 +93,7 @@
 - Statement dijalankan menggunakan `mysqli_stmt_execute()`.
 - Keberhasilan menyimpan pesan sukses ke session.
 - Kegagalan menyimpan pesan gagal serta old input ke session.
+
+## E.5 Penutupan Statement
+
+- `mysqli_stmt_close()` dipanggil setelah eksekusi dan pemeriksaan hasil statement selesai.
