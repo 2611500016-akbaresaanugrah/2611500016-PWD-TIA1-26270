@@ -14,3 +14,12 @@
 - Struktur tabel memiliki sembilan atribut: `id`, `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`.
 - `id` merupakan primary key dengan `AUTO_INCREMENT`.
 - Pemeriksaan awal menemukan empat record pada tabel kontak.
+
+## B.2 Struktur dan Lingkungan Pengembangan
+
+- Direktori proyek P12: `C:\laragon\www\pwd\ti1a\2611500016-PWD-TIA1-26270\pertemuan-12`.
+- Apache dan MySQL pada Laragon aktif.
+- Aplikasi P12 dapat diakses melalui `http://localhost/pwd/ti1a/2611500016-PWD-TIA1-26270/pertemuan-12/`.
+- Pengujian akses halaman menghasilkan HTTP 200.
+- [koneksi.php](koneksi.php) menggunakan database `db_pwd_2611500016` dan charset `utf8mb4`.
+- Berkas P11 tidak dimodifikasi.
