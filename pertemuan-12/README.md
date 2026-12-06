@@ -124,3 +124,4 @@
 - Keluaran HTML diamankan menggunakan `bersihkan()` dan `htmlspecialchars()`.
 - Data berhasil disimpan ditampilkan kembali melalui operasi READ.
 - Basis data diekspor ke `db_pwd_2611500016.sql` setelah pengujian CREATE.
+- Folder `img/foto-profil.jpg` ditambahkan pada P12 dan dapat diakses melalui halaman P12.
