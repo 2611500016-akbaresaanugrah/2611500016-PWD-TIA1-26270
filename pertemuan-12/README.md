@@ -43,3 +43,9 @@
 
 - Pemrosesan formulir menggunakan `$_SERVER["REQUEST_METHOD"] === "POST"`.
 - Pengaksesan halaman melalui GET tidak menjalankan pemrosesan formulir.
+
+## D.3 Pengambilan dan Normalisasi Data Formulir
+
+- Nilai teks formulir diambil melalui `$_POST`.
+- Nilai dinormalisasi menggunakan `trim()` pada awal dan akhir teks.
+- Nilai non-teks diproses sebagai string kosong.
