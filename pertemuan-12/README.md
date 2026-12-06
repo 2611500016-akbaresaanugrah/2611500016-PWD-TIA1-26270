@@ -71,3 +71,9 @@
 - Halaman P12 masih dapat diakses melalui HTTP 200.
 - Permintaan POST dengan nilai teks berpelanggaran validasi diproses oleh PHP.
 - Validasi sisi peladen meliputi nama, email, semester, tanggal, jenis pesan, checkbox, program studi, dan pesan.
+
+## E.1 Kueri INSERT
+
+- Kueri INSERT diarahkan ke tabel `tbl_kontak_2611500016`.
+- Delapan kolom data disiapkan dengan delapan placeholder `?`.
+- Kolom `id` tidak disertakan karena menggunakan `AUTO_INCREMENT`.

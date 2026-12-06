@@ -120,6 +120,28 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   if ($pesan === "" || strlen($pesan) > 300) {
     $errors[] = "Pesan harus diisi dan maksimal 300 karakter.";
   }
+
+  // Menyimpan input untuk ditampilkan kembali jika validasi gagal.
+  $oldInput = [
+    "nama" => $nama,
+    "email" => $email,
+    "semester" => $semesterForm,
+    "tanggal" => $tanggal,
+    "jenis_pesan" => $jenisPesan,
+    "minat" => $minatValid,
+    "prodi" => $prodi,
+    "pesan" => $pesan
+  ];
+
+  if (count($errors) === 0) {
+    // Menggabungkan pilihan minat menjadi satu teks.
+    $minat = implode(", ", $minatValid);
+
+    // Menyiapkan kueri INSERT.
+    $sqlInsert = "INSERT INTO tbl_kontak_2611500016
+                  (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+                  VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+  }
 }
 
 // P6: PHP dasar dan pemrograman sisi peladen
