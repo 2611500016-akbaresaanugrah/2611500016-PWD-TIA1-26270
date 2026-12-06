@@ -103,3 +103,14 @@
 - Pengujian valid menggunakan data lengkap menghasilkan satu record baru pada `tbl_kontak_2611500016`.
 - Record pengujian memiliki `id` 5 dan nilai sesuai dengan POST yang dikirim.
 - Jumlah record berubah dari 4 menjadi 5; data praktikum tidak dihapus.
+
+## F.1-F.6 PRG, Flash Message, dan Old Input
+
+- Permintaan POST diarahkan kembali ke `index.php#contact` menggunakan pola PRG.
+- Pesan hasil validasi dan penyimpanan disimpan sementara pada session.
+- Pesan hanya ditampilkan satu kali setelah redirect.
+- Nilai input, radio, checkbox, dan select dipulihkan dari session ketika proses tidak berhasil.
+- Nilai old input ditampilkan menggunakan `htmlspecialchars(..., ENT_QUOTES, "UTF-8")`.
+- Pengujian POST valid menampilkan flash success dan menambah satu record baru.
+- Pengujian POST invalid menampilkan pesan kesalahan dan mempertahankan nama lama.
+- Jumlah record pada akhir pengujian adalah 6.
