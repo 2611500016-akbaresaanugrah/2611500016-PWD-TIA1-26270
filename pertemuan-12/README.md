@@ -65,3 +65,9 @@
 - Nilai checkbox diterima sebagai larik.
 - Hanya pilihan `HTML` dan `CSS` yang diterima.
 - Minimal satu topik yang diminati harus dipilih.
+
+## D.6 Pengujian Validasi dan Normalisasi
+
+- Halaman P12 masih dapat diakses melalui HTTP 200.
+- Permintaan POST dengan nilai teks berpelanggaran validasi diproses oleh PHP.
+- Validasi sisi peladen meliputi nama, email, semester, tanggal, jenis pesan, checkbox, program studi, dan pesan.
