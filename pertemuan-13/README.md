@@ -80,3 +80,59 @@
 - Basis data diekspor ke `db_pwd_nim.sql`.
 - Salinan SQL yang memakai nama database P12 disimpan sebagai `db_pwd_2611500016.sql`.
 - Jumlah record sebelum pengujian P13 adalah 6; setelah pengujian CREATE menjadi 7 record.
+
+## Langkah Commit dan Push Git
+
+1. Masuk ke direktori repository:
+
+   ```powershell
+   Set-Location "C:\laragon\www\pwd\ti1a\2611500016-PWD-TIA1-26270"
+   ```
+
+2. Pastikan P12 tidak memiliki perubahan:
+
+   ```powershell
+   git diff -- pertemuan-12
+   ```
+
+   Jika tidak ada keluaran, berarti P12 tidak berubah.
+
+3. Periksa status seluruh berkas P13:
+
+   ```powershell
+   git status --short
+   ```
+
+4. Tambahkan seluruh artefak P13 ke staging:
+
+   ```powershell
+   git add -- pertemuan-13
+   ```
+
+5. Periksa isi yang akan di-commit:
+
+   ```powershell
+   git diff --cached --stat
+   git diff --cached -- pertemuan-12
+   ```
+
+6. Buat commit P13:
+
+   ```powershell
+   git commit -m "Selesaikan pemilihan record edit P13"
+   ```
+
+7. Kirim commit ke GitHub:
+
+   ```powershell
+   git push origin main
+   ```
+
+8. Verifikasi commit terbaru:
+
+   ```powershell
+   git log -1 --oneline
+   git status --short
+   ```
+
+Commit implementasi P13 yang telah dibuat adalah `d15f383 Selesaikan pemilihan record edit P13`.
