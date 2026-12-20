@@ -144,14 +144,14 @@ Ruang lingkup pengembangan meliputi:
 - Aksi tidak valid: pesan kesalahan disimpan pada session, lalu redirect dan `exit`.
 - Primary key tidak valid: pesan kesalahan dan nilai input kosong disimpan pada session, lalu redirect dan `exit`.
 - Urutan: pemeriksaan aksi dan ID berlangsung sebelum pengambilan data formulir.
-- Permintaan UPDATE belum boleh masuk ke INSERT; proses validasi menentukan cabang gagal lebih dahulu, dan UPDATE valid dihentikan sementara sebelum penyimpanan.
+- Pada tahap E, UPDATE valid ditahan sementara agar tidak masuk ke INSERT; pengaman tersebut dilepas setelah cabang UPDATE selesai pada tahap G.
 - Pengujian: semua skenario di atas menghasilkan HTTP 200 setelah redirect.
 - Jumlah record setelah pengujian: 7, tidak berubah.
 - Status: selesai.
 
 ## Status Tahapan
 
-Tahap E selesai. Tahap F sedang diselesaikan per subbagian. Pengaman sementara untuk aksi UPDATE akan diganti ketika cabang penyimpanan UPDATE tersedia.
+Tahap E selesai sebelum pekerjaan berlanjut ke F. Pengaman sementara UPDATE pada tahap tersebut dilepas setelah cabang penyimpanan selesai di G.5. Seluruh tahap A–K kini selesai.
 
 ## F.1 Mengambil Data Masukan dari Formulir
 
@@ -159,10 +159,10 @@ Tahap E selesai. Tahap F sedang diselesaikan per subbagian. Pengaman sementara u
 - Setiap nilai teks diperiksa bertipe string dan dinormalisasi dengan `trim()`.
 - Checkbox `minat` hanya menerima nilai `HTML` dan `CSS`.
 - Pengambilan data dilakukan untuk aksi tambah dan edit.
-- Pengaman sementara UPDATE berada setelah pengambilan data sehingga permintaan edit tidak masuk ke proses INSERT.
+- Saat F.1 dikerjakan, pengaman sementara UPDATE masih aktif; pengaman tersebut dilepas setelah penyimpanan UPDATE selesai di G.5.
 - Pemeriksaan sintaks PHP: berhasil.
 - Pengujian aksi tambah dengan input kosong tetap menampilkan validasi.
-- Pengujian aksi UPDATE dengan ID valid tetap dihentikan sebelum perubahan basis data.
+- Pengujian saat itu memastikan UPDATE tidak masuk ke cabang CREATE; pengujian eksekusi UPDATE dicatat pada G.6 dan J.4.
 - Status: selesai.
 
 Tahap F.1 selesai.
@@ -212,7 +212,7 @@ Nilai semester disimpan sebagai teks masukan; minat disimpan sebagai larik white
 - Jika terdapat kesalahan, `$errors` dan `$oldInput` disimpan melalui `$_SESSION`.
 - Pesan keberhasilan sebelumnya dihapus.
 - CREATE hanya berjalan pada cabang aksi `tambah` setelah validasi berhasil.
-- UPDATE valid sementara dihentikan dengan pesan eksplisit sampai cabang UPDATE selesai, tidak diarahkan ke INSERT.
+- Selama cabang UPDATE belum selesai, UPDATE valid ditahan dengan pesan eksplisit dan tidak diarahkan ke INSERT; pengaman sementara dilepas pada G.5.
 - Pengujian validasi menunjukkan pesan kesalahan dan nilai kiriman tetap tersedia setelah redirect; record database tidak berubah.
 - Status: selesai.
 
@@ -395,3 +395,17 @@ Status pemeriksaan jalur gagal: selesai.
 - Status pengujian: berhasil.
 
 Tahap J selesai. Tahap akhir K mencakup dokumentasi, ekspor database, pemeriksaan akhir, dan Git.
+
+## K. Hasil Akhir P14
+
+- Implementasi UPDATE menggunakan MySQLi Prepared Statement dengan primary key sebagai parameter.
+- Validasi sisi peladen, normalisasi, PRG, flash message, dan pemertahanan input gagal telah selesai.
+- Operasi CREATE dan READ tetap berjalan; DELETE tidak termasuk ruang lingkup P14.
+- File utama proyek: `index.php`, `fungsi.php`, `koneksi.php`, `script.js`, `style.css`, dan `img/foto-profil.jpg`.
+- Database: `db_pwd_2611500016`; tabel: `tbl_kontak_2611500016`.
+- Ekspor database: `db_pwd_nim.sql`, berisi struktur dan data akhir P14.
+- Aplikasi lokal: `http://localhost/pwd/ti1a/2611500016-PWD-TIA1-26270/pertemuan-14/`.
+- Pengujian sintaks PHP, HTTP, validasi input, pemisahan aksi, kegagalan edit, dan pemulihan nilai formulir berhasil.
+- UPDATE melalui aplikasi berhasil diuji dan diverifikasi pada READ. Data ID 7 dipulihkan ke nilai semula sesudah pengujian.
+- CREATE berhasil diuji. Record uji dihapus dan nilai AUTO_INCREMENT dipulihkan; jumlah record akhir 7.
+- Tahap A sampai K selesai dan perubahan kode/dokumentasi telah di-commit serta di-push bertahap.
