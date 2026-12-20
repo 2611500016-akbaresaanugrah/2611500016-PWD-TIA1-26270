@@ -330,3 +330,11 @@ Tahap H selesai. Tahap berikutnya: I.1, memastikan nilai masukan disimpan untuk 
 - Eksekusi UPDATE gagal.
 
 Status pemeriksaan jalur gagal: selesai.
+
+## I.2 Pengambilan Nilai Masukan dari Session
+
+- `$oldInput` diambil sebelum session dibersihkan.
+- `$hasOldInput = isset($_SESSION["old_input"])` mencatat apakah data lama tersedia.
+- `$_SESSION["old_input"]` kemudian dihapus agar hanya dipakai satu kali.
+- Urutan pengambilan dan penghapusan: sesuai.
+- Status: selesai.
