@@ -217,3 +217,14 @@ Nilai semester disimpan sebagai teks masukan; minat disimpan sebagai larik white
 - Status: selesai.
 
 Tahap F selesai. Tahap berikutnya: G.1, pemeriksaan keberadaan record sebelum UPDATE.
+
+## G.1 Pemeriksaan Keberadaan Record
+
+- Kueri: `SELECT id FROM tbl_kontak_2611500016 WHERE id = ?`.
+- Statement memakai `mysqli_prepare()` dan mengikat `$idUpdate` sebagai integer.
+- Keberadaan record ditetapkan berdasarkan satu baris hasil SELECT.
+- Kegagalan prepare, bind, execute, atau membaca hasil diperlakukan sebagai record yang tidak dapat diperiksa.
+- Pengujian ID 1: record ditemukan.
+- Pengujian ID 999: ditolak sebagai tidak ditemukan.
+- Record tidak diubah pada tahap pemeriksaan.
+- Status: selesai.
