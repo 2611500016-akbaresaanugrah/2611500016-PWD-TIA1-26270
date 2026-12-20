@@ -369,3 +369,10 @@ Status pemeriksaan jalur gagal: selesai.
 - Mode edit record ID 1 mengirim `aksi=update` beserta `id=1`.
 - Record yang tidak ditemukan tidak mengirim aksi maupun ID UPDATE.
 - Pemeriksaan mode tambah/edit/tidak ditemukan: berhasil.
+
+## J.2 Formulir Edit Berdasarkan Record
+
+- ID 1 ditemukan: data awal ditampilkan, tombol Simpan Perubahan dan tautan Batal tersedia.
+- ID 999 tidak ditemukan: pesan kondisi tampil dan tombol pengiriman tidak tersedia.
+- Mode tambah tetap menampilkan tombol Kirim dan Batal.
+- Status pemeriksaan: berhasil.
