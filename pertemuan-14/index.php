@@ -564,6 +564,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
         </p>
       <?php endif; ?>
 
+      <?php if (!$blokirForm): ?>
       <form id="contactForm"
         class="js-contact-form <?= $modeEdit ? "form-edit" : "form-tambah" ?>"
         <?= !$modeEdit ? 'data-validation="contact"' : "" ?>
@@ -645,6 +646,7 @@ $teknologiWeb = ["HTML", "CSS", "JavaScript", "PHP", "MySQL"];
         <?php endif; ?>
         <p class="form-feedback" data-form-feedback aria-live="polite"></p>
       </form>
+      <?php endif; ?>
 
       <article id="hasilKontak" class="submission-result" aria-live="polite">
         <h3>Data Kontak dari Basis Data</h3>

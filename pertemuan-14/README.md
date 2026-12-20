@@ -376,3 +376,11 @@ Status pemeriksaan jalur gagal: selesai.
 - ID 999 tidak ditemukan: pesan kondisi tampil dan tombol pengiriman tidak tersedia.
 - Mode tambah tetap menampilkan tombol Kirim dan Batal.
 - Status pemeriksaan: berhasil.
+
+## J.3 Kondisi Penampilan Formulir
+
+- Formulir hanya dirender ketika `$blokirForm` bernilai false.
+- Mode normal: formulir tampil.
+- Aksi atau ID POST tidak valid: pesan tampil, formulir diblokir pada respons redirect.
+- Session `blokir_form` dikonsumsi sekali; permintaan berikutnya kembali menampilkan formulir normal.
+- Status pengujian: berhasil.
