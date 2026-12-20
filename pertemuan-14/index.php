@@ -374,15 +374,11 @@ unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
 unset($_SESSION["blokir_form"]);
 
-// P13: Sumber nilai form dipisahkan antara mode tambah dan mode edit.
-$nilaiForm = $modeEdit && $recordDitemukan ? $dataEdit : $oldInput;
-$minatForm = [];
-
-if ($modeEdit && $recordDitemukan) {
-  $minatForm = array_map("trim", explode(",", $dataEdit["minat"] ?? ""));
-} else {
-  $minatForm = $oldInput["minat"] ?? [];
-}
+// P14: Masukan sebelumnya diprioritaskan setelah validasi gagal.
+$nilaiForm = ($recordDitemukan && !$hasOldInput) ? $dataEdit : $oldInput;
+$minatForm = ($recordDitemukan && !$hasOldInput)
+  ? array_map("trim", explode(",", $dataEdit["minat"] ?? ""))
+  : ($oldInput["minat"] ?? []);
 
 // P6: PHP dasar dan pemrograman sisi peladen
 $nim = "0344300002";

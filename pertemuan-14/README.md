@@ -338,3 +338,10 @@ Status pemeriksaan jalur gagal: selesai.
 - `$_SESSION["old_input"]` kemudian dihapus agar hanya dipakai satu kali.
 - Urutan pengambilan dan penghapusan: sesuai.
 - Status: selesai.
+
+## I.3 Penentuan Sumber Nilai Formulir
+
+- Record ditemukan tanpa old input: `$nilaiForm` dan `$minatForm` berasal dari database.
+- Old input tersedia: kedua sumber nilai berasal dari session.
+- Checkbox `minat` tetap berupa array dan memakai daftar nilai yang sudah divalidasi.
+- Status: selesai.
