@@ -254,3 +254,12 @@ Tahap F selesai. Tahap berikutnya: G.1, pemeriksaan keberadaan record sebelum UP
 - Hasil `mysqli_stmt_bind_param()` diperiksa sebelum proses berikutnya.
 - Statement ditutup selama tahap verifikasi pengikatan; eksekusi kueri belum dijalankan.
 - Status: selesai.
+
+## G.5 Eksekusi Kueri UPDATE
+
+- Eksekusi hanya dilakukan setelah seluruh parameter berhasil diikat.
+- Keberhasilan menyimpan flash message `Perubahan data berhasil disimpan.`.
+- Kegagalan eksekusi menyimpan pesan error dan `$oldInput`.
+- Statement ditutup setelah proses bind/execute.
+- Uji integrasi dan verifikasi READ akan dicatat pada J.4.
+- Status: selesai.
