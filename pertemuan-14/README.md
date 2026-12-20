@@ -384,3 +384,14 @@ Status pemeriksaan jalur gagal: selesai.
 - Aksi atau ID POST tidak valid: pesan tampil, formulir diblokir pada respons redirect.
 - Session `blokir_form` dikonsumsi sekali; permintaan berikutnya kembali menampilkan formulir normal.
 - Status pengujian: berhasil.
+
+## J.4 Verifikasi UPDATE melalui READ
+
+- Record uji: ID 7, nama awal `Pengujian P13`.
+- UPDATE uji berhasil mengubah nama menjadi `P14 Uji Berhasil`.
+- Flash message keberhasilan tampil setelah redirect.
+- Daftar READ menampilkan nama hasil perubahan.
+- Data ID 7 dipulihkan ke seluruh nilai awal setelah uji.
+- Status pengujian: berhasil.
+
+Tahap J selesai. Tahap akhir K mencakup dokumentasi, ekspor database, pemeriksaan akhir, dan Git.
