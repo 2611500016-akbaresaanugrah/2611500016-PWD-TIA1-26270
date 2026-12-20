@@ -74,6 +74,51 @@ while ($baris = mysqli_fetch_assoc($hasil)) {
 // P12: Mengambil dan memvalidasi data formulir.
 $errors = [];
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
+  $aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
+  $idUpdate = null;
+
+  if (!in_array($aksiForm, ["tambah", "update"], true)) {
+    $_SESSION["form_errors"] = [
+      "Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."
+    ];
+    $_SESSION["old_input"] = [];
+    $_SESSION["blokir_form"] = true;
+    unset($_SESSION["status_validasi"]);
+    header("Location: index.php#contact");
+    exit;
+  }
+
+  if ($aksiForm === "update") {
+    $idInput = is_string($_POST["id"] ?? null)
+      ? trim($_POST["id"])
+      : "";
+    $idUpdate = filter_var(
+      $idInput,
+      FILTER_VALIDATE_INT,
+      ["options" => ["min_range" => 1]]
+    );
+
+    if ($idUpdate === false) {
+      $_SESSION["form_errors"] = [
+        "ID data tidak valid. Perubahan tidak dapat disimpan."
+      ];
+      $_SESSION["old_input"] = [];
+      $_SESSION["blokir_form"] = true;
+      unset($_SESSION["status_validasi"]);
+      header("Location: index.php#contact");
+      exit;
+    }
+
+    $_SESSION["form_errors"] = [
+      "Pemrosesan UPDATE belum selesai pada tahap ini."
+    ];
+    $_SESSION["old_input"] = [];
+    $_SESSION["blokir_form"] = true;
+    unset($_SESSION["status_validasi"]);
+    header("Location: index.php#contact");
+    exit;
+  }
+
   // Mengambil data teks dari formulir.
   $nama = is_string($_POST["nama"] ?? null)
     ? trim($_POST["nama"])
@@ -245,11 +290,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 $errors = $_SESSION["form_errors"] ?? [];
 $statusValidasi = $_SESSION["status_validasi"] ?? "";
 $oldInput = $_SESSION["old_input"] ?? [];
+$blokirForm = $_SESSION["blokir_form"] ?? false;
 
 // Menghapus data sementara agar hanya ditampilkan satu kali.
 unset($_SESSION["form_errors"]);
 unset($_SESSION["status_validasi"]);
 unset($_SESSION["old_input"]);
+unset($_SESSION["blokir_form"]);
 
 // P13: Sumber nilai form dipisahkan antara mode tambah dan mode edit.
 $nilaiForm = $modeEdit && $recordDitemukan ? $dataEdit : $oldInput;

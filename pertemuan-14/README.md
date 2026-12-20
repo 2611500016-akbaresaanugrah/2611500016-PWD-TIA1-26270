@@ -71,10 +71,6 @@ Ruang lingkup pengembangan meliputi:
 - Status pemeriksaan: berhasil.
 - Kendala: tidak ada.
 
-## Tahap Berikutnya
-
-Tahap implementasi UPDATE belum dimulai. Langkah berikutnya adalah menyiapkan formulir edit agar mengirim `aksi=update` dan `id` melalui POST.
-
 ## D.1 Pemeriksaan Struktur Formulir Edit
 
 - Berkas yang diperiksa: `index.php`
@@ -115,3 +111,44 @@ Tahap implementasi UPDATE belum dimulai. Langkah berikutnya adalah menyiapkan fo
 - Mode edit dengan record tidak ditemukan: tombol pengiriman tidak ditampilkan.
 - Tautan Batal: menuju `index.php#contact`.
 - Status: selesai.
+
+## E.1 Pemeriksaan Metode Permintaan
+
+- Berkas: `index.php`
+- Pemeriksaan: `$_SERVER["REQUEST_METHOD"] === "POST"`
+- Kondisi pemeriksaan: tetap tersedia sebelum pemrosesan data formulir.
+- Hasil pemeriksaan: permintaan GET menampilkan halaman; pemrosesan formulir hanya masuk pada POST.
+- Status: selesai.
+
+## E.2 Pemeriksaan Aksi Formulir
+
+- Variabel aksi: `$aksiForm`
+- Nilai yang diizinkan: `tambah` dan `update`
+- Pemeriksaan menggunakan `in_array()`.
+- Aksi selain nilai yang diizinkan menghasilkan pesan error melalui session, redirect, lalu `exit`.
+- Pengujian aksi tidak valid: HTTP 200 setelah redirect dan pesan error tampil.
+- Status: selesai.
+
+## E.3 Validasi Primary Key
+
+- Variabel masukan: `$idInput`, dari `$_POST["id"]`
+- Variabel hasil: `$idUpdate`
+- Fungsi validasi: `FILTER_VALIDATE_INT` dengan batas minimum 1.
+- Pengujian `id=abc`: ditolak dengan pesan ID tidak valid.
+- Pengujian `id=0`: ditolak dengan pesan ID tidak valid.
+- Permintaan dengan aksi `tambah` tidak menjalani validasi ID.
+- Status: selesai.
+
+## E.4 Penanganan Permintaan Tidak Valid
+
+- Aksi tidak valid: pesan kesalahan disimpan pada session, lalu redirect dan `exit`.
+- Primary key tidak valid: pesan kesalahan dan nilai input kosong disimpan pada session, lalu redirect dan `exit`.
+- Urutan: pemeriksaan aksi dan ID berlangsung sebelum pengambilan data formulir.
+- Permintaan UPDATE dengan ID valid sementara dihentikan dengan pesan bahwa pemrosesan UPDATE belum selesai. Pengaman ini mencegah permintaan edit masuk ke alur INSERT sebelum tahap penyimpanan UPDATE diterapkan.
+- Pengujian: semua skenario di atas menghasilkan HTTP 200 setelah redirect.
+- Jumlah record setelah pengujian: 7, tidak berubah.
+- Status: selesai.
+
+## Tahap Berikutnya
+
+Tahap E selesai. Tahap F berikutnya adalah memvalidasi dan menormalisasi data perubahan. Pengaman sementara untuk aksi UPDATE akan diganti ketika alur pemrosesan dan penyimpanan UPDATE tersedia.
