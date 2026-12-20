@@ -345,3 +345,11 @@ Status pemeriksaan jalur gagal: selesai.
 - Old input tersedia: kedua sumber nilai berasal dari session.
 - Checkbox `minat` tetap berupa array dan memakai daftar nilai yang sudah divalidasi.
 - Status: selesai.
+
+## I.4 Pengujian Pemertahanan Nilai Formulir
+
+- Record uji: ID 1.
+- Uji input invalid setelah POST mempertahankan nama, email, semester, tanggal, radio, checkbox, select, dan pesan.
+- Nilai HTML-escape pada nama juga terverifikasi (`&` ditampilkan sebagai `&amp;`).
+- Konteks edit ID 1 tetap terbawa setelah redirect.
+- Status pengujian: berhasil.
