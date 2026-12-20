@@ -259,10 +259,30 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
 
       if ($stmtUpdate) {
+        $parameterTerikat = mysqli_stmt_bind_param(
+          $stmtUpdate,
+          "ssisssssi",
+          $nama,
+          $email,
+          $semesterValid,
+          $tanggal,
+          $jenisPesan,
+          $minat,
+          $prodi,
+          $pesan,
+          $idUpdate
+        );
+
         mysqli_stmt_close($stmtUpdate);
-        $_SESSION["form_errors"] = [
-          "Kueri UPDATE siap. Pengikatan parameter dilanjutkan pada tahap berikutnya."
-        ];
+
+        if ($parameterTerikat) {
+          $_SESSION["form_errors"] = [
+            "Parameter UPDATE siap. Eksekusi dilanjutkan pada tahap berikutnya."
+          ];
+        } else {
+          $_SESSION["form_errors"] = ["Parameter kueri UPDATE gagal diikat."];
+        }
+
         $_SESSION["old_input"] = $oldInput;
         unset($_SESSION["status_validasi"]);
       } else {

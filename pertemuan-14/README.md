@@ -245,3 +245,12 @@ Tahap F selesai. Tahap berikutnya: G.1, pemeriksaan keberadaan record sebelum UP
 - Statement ditutup setelah pemeriksaan karena parameter belum diikat pada tahap ini.
 - Kegagalan prepare menyimpan pesan dan `$oldInput` ke session.
 - Status: selesai.
+
+## G.4 Pengikatan Parameter UPDATE
+
+- Tipe parameter: `ssisssssi`.
+- Jumlah placeholder/parameter: 9 (delapan kolom dan primary key).
+- `$idUpdate` diikat sebagai integer pada parameter terakhir.
+- Hasil `mysqli_stmt_bind_param()` diperiksa sebelum proses berikutnya.
+- Statement ditutup selama tahap verifikasi pengikatan; eksekusi kueri belum dijalankan.
+- Status: selesai.
