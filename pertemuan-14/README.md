@@ -175,3 +175,18 @@ Tahap berikutnya: F.2, menghapus duplikasi pilihan checkbox dan merapikan indeks
 - Penyusunan ulang indeks: `array_values()`.
 - Letak normalisasi checkbox: setelah nilai `minat` disaring, sebelum validasi.
 - Status: selesai.
+
+## F.3 Validasi Data Masukan
+
+Validasi sisi peladen berlaku untuk aksi tambah dan edit:
+
+- Nama: 3–50 karakter.
+- Email: alamat email valid.
+- Semester: integer 1–14.
+- Tanggal: format `YYYY-MM-DD` dan tanggal kalender valid.
+- Jenis pesan: `pertanyaan` atau `saran`.
+- Minat: minimal satu nilai whitelist.
+- Program studi: `SI` atau `TI`.
+- Pesan: wajib diisi dan maksimal 300 karakter.
+
+Setiap aturan diterapkan satu kali sebelum penyusunan `$oldInput`. Status: selesai.

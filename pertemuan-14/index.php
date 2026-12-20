@@ -164,12 +164,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     exit;
   }
 
-  // Validasi topik yang diminati.
-  if (count($minatValid) === 0) {
-    $errors[] = "Pilih minimal satu topik yang diminati.";
-  }
-
-  // Validasi nama.
+  // Validasi data formulir tambah maupun edit.
   if (strlen($nama) < 3 || strlen($nama) > 50) {
     $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
   }
@@ -206,6 +201,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   // Validasi jenis pesan.
   if (!in_array($jenisPesan, ["pertanyaan", "saran"], true)) {
     $errors[] = "Jenis pesan tidak valid.";
+  }
+
+  if (count($minatValid) === 0) {
+    $errors[] = "Pilih minimal satu topik yang diminati.";
   }
 
   // Validasi program studi.
