@@ -309,3 +309,12 @@ Tahap G selesai. Tahap berikutnya: H.1, meninjau pola POST-Redirect-GET.
 - Pesan ditampilkan sebelum formulir Kontak.
 - Seluruh isi pesan di-escape dengan `bersihkan()`.
 - Status pemeriksaan: selesai.
+
+## H.5 Pengelolaan Session
+
+- `form_errors`, `status_validasi`, dan `old_input` diambil sebelum dihapus.
+- `blokir_form` diambil sebelum `unset()` dan tersedia untuk kondisi tampilan pada tahap J.
+- Data flash hanya dipakai satu kali setelah redirect.
+- Status pemeriksaan: selesai.
+
+Tahap H selesai. Tahap berikutnya: I.1, memastikan nilai masukan disimpan untuk seluruh jalur gagal.
