@@ -256,11 +256,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         jenis_pesan = ?, minat = ?, prodi = ?, pesan = ?
                     WHERE id = ?";
 
-      $_SESSION["form_errors"] = [
-        "Kueri UPDATE telah disusun. Penyimpanan dilanjutkan pada tahap berikutnya."
-      ];
-      $_SESSION["old_input"] = $oldInput;
-      unset($_SESSION["status_validasi"]);
+      $stmtUpdate = mysqli_prepare($koneksi, $sqlUpdate);
+
+      if ($stmtUpdate) {
+        mysqli_stmt_close($stmtUpdate);
+        $_SESSION["form_errors"] = [
+          "Kueri UPDATE siap. Pengikatan parameter dilanjutkan pada tahap berikutnya."
+        ];
+        $_SESSION["old_input"] = $oldInput;
+        unset($_SESSION["status_validasi"]);
+      } else {
+        $_SESSION["form_errors"] = ["Kueri UPDATE gagal disiapkan."];
+        $_SESSION["old_input"] = $oldInput;
+        unset($_SESSION["status_validasi"]);
+      }
     }
   } else {
     // Menggabungkan pilihan minat menjadi satu teks.

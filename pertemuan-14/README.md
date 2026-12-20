@@ -237,3 +237,11 @@ Tahap F selesai. Tahap berikutnya: G.1, pemeriksaan keberadaan record sebelum UP
 - Pilihan checkbox digabungkan memakai `implode(", ", $minatValid)`.
 - Kueri hanya disusun pada cabang ketika record ditemukan.
 - Status: selesai.
+
+## G.3 Persiapan Kueri UPDATE
+
+- Statement disiapkan dengan `mysqli_prepare($koneksi, $sqlUpdate)`.
+- Hasil persiapan disimpan pada `$stmtUpdate`.
+- Statement ditutup setelah pemeriksaan karena parameter belum diikat pada tahap ini.
+- Kegagalan prepare menyimpan pesan dan `$oldInput` ke session.
+- Status: selesai.
