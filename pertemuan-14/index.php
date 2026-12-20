@@ -153,17 +153,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
   $minatValid = array_values(array_unique($minatValid));
 
-  if ($aksiForm === "update") {
-    $_SESSION["form_errors"] = [
-      "Pemrosesan UPDATE belum selesai pada tahap ini."
-    ];
-    $_SESSION["old_input"] = [];
-    $_SESSION["blokir_form"] = true;
-    unset($_SESSION["status_validasi"]);
-    header("Location: index.php#contact");
-    exit;
-  }
-
   // Validasi data formulir tambah maupun edit.
   if (strlen($nama) < 3 || strlen($nama) > 50) {
     $errors[] = "Nama harus diisi 3 sampai 50 karakter.";
@@ -229,7 +218,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     "pesan" => $pesan
   ];
 
-  if (count($errors) === 0) {
+  if (count($errors) > 0) {
+    $_SESSION["form_errors"] = $errors;
+    $_SESSION["old_input"] = $oldInput;
+    unset($_SESSION["status_validasi"]);
+  } elseif ($aksiForm === "update") {
+    $_SESSION["form_errors"] = [
+      "Pemrosesan UPDATE belum selesai pada tahap ini."
+    ];
+    $_SESSION["old_input"] = $oldInput;
+    unset($_SESSION["status_validasi"]);
+  } else {
     // Menggabungkan pilihan minat menjadi satu teks.
     $minat = implode(", ", $minatValid);
 
@@ -278,10 +277,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]);
     }
-  } else {
-    $_SESSION["form_errors"] = $errors;
-    $_SESSION["old_input"] = $oldInput;
-    unset($_SESSION["status_validasi"]);
   }
 
   // Mengarahkan kembali browser ke halaman GET.

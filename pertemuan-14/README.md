@@ -144,14 +144,14 @@ Ruang lingkup pengembangan meliputi:
 - Aksi tidak valid: pesan kesalahan disimpan pada session, lalu redirect dan `exit`.
 - Primary key tidak valid: pesan kesalahan dan nilai input kosong disimpan pada session, lalu redirect dan `exit`.
 - Urutan: pemeriksaan aksi dan ID berlangsung sebelum pengambilan data formulir.
-- Permintaan UPDATE dengan ID valid sementara dihentikan setelah data formulir diambil, dengan pesan bahwa pemrosesan UPDATE belum selesai. Pengaman ini mencegah permintaan edit masuk ke alur INSERT sebelum tahap penyimpanan UPDATE diterapkan.
+- Permintaan UPDATE belum boleh masuk ke INSERT; proses validasi menentukan cabang gagal lebih dahulu, dan UPDATE valid dihentikan sementara sebelum penyimpanan.
 - Pengujian: semua skenario di atas menghasilkan HTTP 200 setelah redirect.
 - Jumlah record setelah pengujian: 7, tidak berubah.
 - Status: selesai.
 
-## Tahap Berikutnya
+## Status Tahapan
 
-Tahap E selesai. Tahap F sedang diselesaikan per subbagian. Pengaman sementara untuk aksi UPDATE akan diganti ketika cabang validasi dan penyimpanan UPDATE tersedia.
+Tahap E selesai. Tahap F sedang diselesaikan per subbagian. Pengaman sementara untuk aksi UPDATE akan diganti ketika cabang penyimpanan UPDATE tersedia.
 
 ## F.1 Mengambil Data Masukan dari Formulir
 
@@ -205,3 +205,15 @@ Larik `$oldInput` berisi delapan nilai formulir yang sudah diambil:
 - `pesan`
 
 Nilai semester disimpan sebagai teks masukan; minat disimpan sebagai larik whitelist yang telah dinormalisasi. Status pemeriksaan: selesai.
+
+## F.5 Penanganan Kesalahan Validasi
+
+- Pemeriksaan kesalahan dilakukan sebelum cabang UPDATE maupun CREATE.
+- Jika terdapat kesalahan, `$errors` dan `$oldInput` disimpan melalui `$_SESSION`.
+- Pesan keberhasilan sebelumnya dihapus.
+- CREATE hanya berjalan pada cabang aksi `tambah` setelah validasi berhasil.
+- UPDATE valid sementara dihentikan dengan pesan eksplisit sampai cabang UPDATE selesai, tidak diarahkan ke INSERT.
+- Pengujian validasi menunjukkan pesan kesalahan dan nilai kiriman tetap tersedia setelah redirect; record database tidak berubah.
+- Status: selesai.
+
+Tahap F selesai. Tahap berikutnya: G.1, pemeriksaan keberadaan record sebelum UPDATE.
