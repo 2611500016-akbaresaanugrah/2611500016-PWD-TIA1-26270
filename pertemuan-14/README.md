@@ -293,3 +293,11 @@ Tahap G selesai. Tahap berikutnya: H.1, meninjau pola POST-Redirect-GET.
 - UPDATE berhasil dan proses CREATE kembali ke `index.php#contact`.
 - Redirect hanya dilakukan sekali pada akhir blok POST, lalu `exit`.
 - Status: selesai.
+
+## H.3 Pemertahanan Konteks Edit
+
+- Kegagalan UPDATE mempertahankan ID pada tujuan redirect.
+- Uji ID 1 menghasilkan `index.php?id=1#contact`.
+- Uji ID 999 menghasilkan `index.php?id=999#contact`.
+- Jalur sukses tidak menyertakan ID.
+- Status pemeriksaan redirect: selesai.
