@@ -285,3 +285,11 @@ Tahap G selesai. Tahap berikutnya: H.1, meninjau pola POST-Redirect-GET.
 - Setelah proses POST, `header()` mengarahkan browser ke GET dan `exit` menghentikan proses.
 - Pesan status disimpan pada session untuk ditampilkan setelah redirect.
 - Status pemeriksaan: selesai.
+
+## H.2 Tujuan Redirect
+
+- `$updateGagal` bernilai true jika aksi adalah `update` dan session memuat error.
+- UPDATE gagal kembali ke `index.php?id={id}#contact`.
+- UPDATE berhasil dan proses CREATE kembali ke `index.php#contact`.
+- Redirect hanya dilakukan sekali pada akhir blok POST, lalu `exit`.
+- Status: selesai.
