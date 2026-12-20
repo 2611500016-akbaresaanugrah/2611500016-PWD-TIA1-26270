@@ -353,3 +353,12 @@ Status pemeriksaan jalur gagal: selesai.
 - Nilai HTML-escape pada nama juga terverifikasi (`&` ditampilkan sebagai `&amp;`).
 - Konteks edit ID 1 tetap terbawa setelah redirect.
 - Status pengujian: berhasil.
+
+## I.5 Primary Key Tidak Valid dan Record Tidak Ditemukan
+
+- POST dengan ID `abc` menampilkan pesan `ID data tidak valid` dan menandai formulir untuk diblokir.
+- POST dengan ID valid tetapi tidak tersedia (`999`) menampilkan pesan tidak ditemukan.
+- Konteks edit ID 999 tetap terbawa; tombol `Simpan Perubahan` tidak tersedia.
+- Nilai masukan tetap disimpan untuk ditampilkan pada konteks ID yang dicoba.
+- Pengaturan tampilan untuk `blokir_form` diselesaikan dan diuji pada J.3.
+- Status pemeriksaan: selesai.
