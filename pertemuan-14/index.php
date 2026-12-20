@@ -108,18 +108,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       header("Location: index.php#contact");
       exit;
     }
-
-    $_SESSION["form_errors"] = [
-      "Pemrosesan UPDATE belum selesai pada tahap ini."
-    ];
-    $_SESSION["old_input"] = [];
-    $_SESSION["blokir_form"] = true;
-    unset($_SESSION["status_validasi"]);
-    header("Location: index.php#contact");
-    exit;
   }
 
-  // Mengambil data teks dari formulir.
+  // Mengambil data teks dari formulir tambah maupun edit.
   $nama = is_string($_POST["nama"] ?? null)
     ? trim($_POST["nama"])
     : "";
@@ -158,6 +149,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $minatValid[] = $pilihan;
       }
     }
+  }
+
+  if ($aksiForm === "update") {
+    $_SESSION["form_errors"] = [
+      "Pemrosesan UPDATE belum selesai pada tahap ini."
+    ];
+    $_SESSION["old_input"] = [];
+    $_SESSION["blokir_form"] = true;
+    unset($_SESSION["status_validasi"]);
+    header("Location: index.php#contact");
+    exit;
   }
 
   // Validasi topik yang diminati.

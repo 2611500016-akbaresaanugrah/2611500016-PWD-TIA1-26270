@@ -144,7 +144,7 @@ Ruang lingkup pengembangan meliputi:
 - Aksi tidak valid: pesan kesalahan disimpan pada session, lalu redirect dan `exit`.
 - Primary key tidak valid: pesan kesalahan dan nilai input kosong disimpan pada session, lalu redirect dan `exit`.
 - Urutan: pemeriksaan aksi dan ID berlangsung sebelum pengambilan data formulir.
-- Permintaan UPDATE dengan ID valid sementara dihentikan dengan pesan bahwa pemrosesan UPDATE belum selesai. Pengaman ini mencegah permintaan edit masuk ke alur INSERT sebelum tahap penyimpanan UPDATE diterapkan.
+- Permintaan UPDATE dengan ID valid sementara dihentikan setelah data formulir diambil, dengan pesan bahwa pemrosesan UPDATE belum selesai. Pengaman ini mencegah permintaan edit masuk ke alur INSERT sebelum tahap penyimpanan UPDATE diterapkan.
 - Pengujian: semua skenario di atas menghasilkan HTTP 200 setelah redirect.
 - Jumlah record setelah pengujian: 7, tidak berubah.
 - Status: selesai.
@@ -152,3 +152,17 @@ Ruang lingkup pengembangan meliputi:
 ## Tahap Berikutnya
 
 Tahap E selesai. Tahap F berikutnya adalah memvalidasi dan menormalisasi data perubahan. Pengaman sementara untuk aksi UPDATE akan diganti ketika alur pemrosesan dan penyimpanan UPDATE tersedia.
+
+## F.1 Mengambil Data Masukan dari Formulir
+
+- Data teks `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `prodi`, dan `pesan` diambil melalui `$_POST`.
+- Setiap nilai teks diperiksa bertipe string dan dinormalisasi dengan `trim()`.
+- Checkbox `minat` hanya menerima nilai `HTML` dan `CSS`.
+- Pengambilan data dilakukan untuk aksi tambah dan edit.
+- Pengaman sementara UPDATE berada setelah pengambilan data sehingga permintaan edit tidak masuk ke proses INSERT.
+- Pemeriksaan sintaks PHP: berhasil.
+- Pengujian aksi tambah dengan input kosong tetap menampilkan validasi.
+- Pengujian aksi UPDATE dengan ID valid tetap dihentikan sebelum perubahan basis data.
+- Status: selesai.
+
+Tahap berikutnya: F.2, menghapus duplikasi pilihan checkbox dan merapikan indeks array.
