@@ -151,7 +151,7 @@ Ruang lingkup pengembangan meliputi:
 
 ## Tahap Berikutnya
 
-Tahap E selesai. Tahap F berikutnya adalah memvalidasi dan menormalisasi data perubahan. Pengaman sementara untuk aksi UPDATE akan diganti ketika alur pemrosesan dan penyimpanan UPDATE tersedia.
+Tahap E selesai. Tahap F sedang diselesaikan per subbagian. Pengaman sementara untuk aksi UPDATE akan diganti ketika cabang validasi dan penyimpanan UPDATE tersedia.
 
 ## F.1 Mengambil Data Masukan dari Formulir
 
@@ -165,7 +165,7 @@ Tahap E selesai. Tahap F berikutnya adalah memvalidasi dan menormalisasi data pe
 - Pengujian aksi UPDATE dengan ID valid tetap dihentikan sebelum perubahan basis data.
 - Status: selesai.
 
-Tahap berikutnya: F.2, menghapus duplikasi pilihan checkbox dan merapikan indeks array.
+Tahap F.1 selesai.
 
 ## F.2 Normalisasi Data Masukan
 
@@ -190,3 +190,18 @@ Validasi sisi peladen berlaku untuk aksi tambah dan edit:
 - Pesan: wajib diisi dan maksimal 300 karakter.
 
 Setiap aturan diterapkan satu kali sebelum penyusunan `$oldInput`. Status: selesai.
+
+## F.4 Penyusunan Nilai Masukan
+
+Larik `$oldInput` berisi delapan nilai formulir yang sudah diambil:
+
+- `nama`
+- `email`
+- `semester`
+- `tanggal`
+- `jenis_pesan`
+- `minat`
+- `prodi`
+- `pesan`
+
+Nilai semester disimpan sebagai teks masukan; minat disimpan sebagai larik whitelist yang telah dinormalisasi. Status pemeriksaan: selesai.
