@@ -301,3 +301,11 @@ Tahap G selesai. Tahap berikutnya: H.1, meninjau pola POST-Redirect-GET.
 - Uji ID 999 menghasilkan `index.php?id=999#contact`.
 - Jalur sukses tidak menyertakan ID.
 - Status pemeriksaan redirect: selesai.
+
+## H.4 Penampilan Flash Message
+
+- Kesalahan berasal dari `$errors` dan ditampilkan sebelum pesan keberhasilan.
+- Pesan keberhasilan berasal dari `$statusValidasi`.
+- Pesan ditampilkan sebelum formulir Kontak.
+- Seluruh isi pesan di-escape dengan `bersihkan()`.
+- Status pemeriksaan: selesai.
