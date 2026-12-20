@@ -263,3 +263,17 @@ Tahap F selesai. Tahap berikutnya: G.1, pemeriksaan keberadaan record sebelum UP
 - Statement ditutup setelah proses bind/execute.
 - Uji integrasi dan verifikasi READ akan dicatat pada J.4.
 - Status: selesai.
+
+## G.6 Penanganan Hasil dan Kegagalan UPDATE
+
+- Record tidak ditemukan atau tidak dapat diperiksa: pesan error dan `$oldInput` disimpan.
+- Prepare UPDATE gagal: pesan error dan `$oldInput` disimpan.
+- Pengikatan parameter gagal: pesan error dan `$oldInput` disimpan.
+- Eksekusi UPDATE gagal: pesan error dan `$oldInput` disimpan.
+- Eksekusi UPDATE berhasil: pesan sukses disimpan dan pesan error/input lama dihapus.
+- Statement ditutup setelah proses.
+- Cabang CREATE tetap terpisah dan menggunakan INSERT semula.
+- UPDATE ID 7 berhasil diuji; READ menampilkan data uji. Seluruh nilai awal ID 7 dipulihkan setelah pengujian.
+- Status: selesai.
+
+Tahap G selesai. Tahap berikutnya: H.1, meninjau pola POST-Redirect-GET.
