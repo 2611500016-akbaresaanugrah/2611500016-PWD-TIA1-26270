@@ -151,6 +151,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
   }
 
+  $minatValid = array_values(array_unique($minatValid));
+
   if ($aksiForm === "update") {
     $_SESSION["form_errors"] = [
       "Pemrosesan UPDATE belum selesai pada tahap ini."

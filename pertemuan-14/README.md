@@ -166,3 +166,12 @@ Tahap E selesai. Tahap F berikutnya adalah memvalidasi dan menormalisasi data pe
 - Status: selesai.
 
 Tahap berikutnya: F.2, menghapus duplikasi pilihan checkbox dan merapikan indeks array.
+
+## F.2 Normalisasi Data Masukan
+
+- Normalisasi teks: `trim()`.
+- Pembatasan checkbox: `in_array()` hanya menerima `HTML` dan `CSS`.
+- Penghapusan duplikasi: `array_unique()`.
+- Penyusunan ulang indeks: `array_values()`.
+- Letak normalisasi checkbox: setelah nilai `minat` disaring, sebelum validasi.
+- Status: selesai.
