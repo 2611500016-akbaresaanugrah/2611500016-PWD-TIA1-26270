@@ -318,3 +318,15 @@ Tahap G selesai. Tahap berikutnya: H.1, meninjau pola POST-Redirect-GET.
 - Status pemeriksaan: selesai.
 
 Tahap H selesai. Tahap berikutnya: I.1, memastikan nilai masukan disimpan untuk seluruh jalur gagal.
+
+## I.1 Penyimpanan Nilai Masukan
+
+`$oldInput` disimpan ke session pada:
+
+- Kegagalan validasi.
+- Record tidak ditemukan atau tidak dapat diperiksa.
+- Prepare UPDATE gagal.
+- Pengikatan parameter gagal.
+- Eksekusi UPDATE gagal.
+
+Status pemeriksaan jalur gagal: selesai.
