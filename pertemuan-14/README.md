@@ -228,3 +228,12 @@ Tahap F selesai. Tahap berikutnya: G.1, pemeriksaan keberadaan record sebelum UP
 - Pengujian ID 999: ditolak sebagai tidak ditemukan.
 - Record tidak diubah pada tahap pemeriksaan.
 - Status: selesai.
+
+## G.2 Penyusunan Kueri UPDATE
+
+- Tabel: `tbl_kontak_2611500016`.
+- Delapan kolom kontak diperbarui dengan placeholder.
+- Record dibatasi melalui `WHERE id = ?`.
+- Pilihan checkbox digabungkan memakai `implode(", ", $minatValid)`.
+- Kueri hanya disusun pada cabang ketika record ditemukan.
+- Status: selesai.

@@ -250,8 +250,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
       $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]);
     } else {
+      $minat = implode(", ", $minatValid);
+      $sqlUpdate = "UPDATE tbl_kontak_2611500016
+                    SET nama = ?, email = ?, semester = ?, tanggal = ?,
+                        jenis_pesan = ?, minat = ?, prodi = ?, pesan = ?
+                    WHERE id = ?";
+
       $_SESSION["form_errors"] = [
-        "Pemeriksaan record berhasil. Penyimpanan UPDATE dilanjutkan pada tahap berikutnya."
+        "Kueri UPDATE telah disusun. Penyimpanan dilanjutkan pada tahap berikutnya."
       ];
       $_SESSION["old_input"] = $oldInput;
       unset($_SESSION["status_validasi"]);
