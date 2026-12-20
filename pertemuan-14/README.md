@@ -362,3 +362,10 @@ Status pemeriksaan jalur gagal: selesai.
 - Nilai masukan tetap disimpan untuk ditampilkan pada konteks ID yang dicoba.
 - Pengaturan tampilan untuk `blokir_form` diselesaikan dan diuji pada J.3.
 - Status pemeriksaan: selesai.
+
+## J.1 Pemisahan Aksi Formulir
+
+- Mode tambah mengirim `aksi=tambah` tanpa primary key; tombol Kirim dan Batal tersedia.
+- Mode edit record ID 1 mengirim `aksi=update` beserta `id=1`.
+- Record yang tidak ditemukan tidak mengirim aksi maupun ID UPDATE.
+- Pemeriksaan mode tambah/edit/tidak ditemukan: berhasil.
