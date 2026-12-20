@@ -277,3 +277,11 @@ Tahap F selesai. Tahap berikutnya: G.1, pemeriksaan keberadaan record sebelum UP
 - Status: selesai.
 
 Tahap G selesai. Tahap berikutnya: H.1, meninjau pola POST-Redirect-GET.
+
+## H.1 Pola Post-Redirect-Get
+
+- Formulir tambah dan edit dikirim menggunakan POST.
+- Pemrosesan POST dilakukan sebelum HTML dirender.
+- Setelah proses POST, `header()` mengarahkan browser ke GET dan `exit` menghentikan proses.
+- Pesan status disimpan pada session untuk ditampilkan setelah redirect.
+- Status pemeriksaan: selesai.
