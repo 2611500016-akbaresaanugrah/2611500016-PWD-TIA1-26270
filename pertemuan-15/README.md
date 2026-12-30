@@ -101,3 +101,15 @@ tidak termasuk dalam pembahasan P15.
 - Validasi: `FILTER_VALIDATE_INT` dengan minimum `1`.
 - Status: Kode validasi telah ditambahkan.
 - Pengujian fungsional: Dilakukan pada tahap G.
+
+### E. Menjalankan Operasi DELETE
+
+- Berkas: `index.php`
+- Kueri: `DELETE FROM tbl_kontak_2611500016 WHERE id = ?`.
+- Pemrosesan: MySQLi Prepared Statement.
+- Parameter: `$idHapus` dengan tipe integer.
+- Pemeriksaan hasil: `mysqli_stmt_affected_rows()`.
+- Penanganan hasil: Pesan keberhasilan atau kesalahan melalui session.
+- Penutupan statement: `mysqli_stmt_close()`.
+- Pengujian fungsional: Dilakukan pada tahap G.
+- Status: Kode DELETE telah ditambahkan.
