@@ -46,3 +46,16 @@ tidak termasuk dalam pembahasan P15.
 - Pemeriksaan aplikasi melalui localhost: Belum dapat dilakukan; Apache/MySQL tidak merespons.
 - Status pemeriksaan runtime: Belum berhasil.
 - Catatan kendala: Layanan Laragon tidak aktif dalam lingkungan pemeriksaan ini. Berkas P14 hanya diperiksa, tidak diubah.
+
+### Tahap B.2 - Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+
+- Lokasi direktori proyek: `pertemuan-15/`
+- Berkas `index.php`, `fungsi.php`, `koneksi.php`, `script.js`, dan `style.css`: Tersedia.
+- Direktori `img/` dan `foto-profil.jpg`: Tersedia.
+- README P15: Tersedia.
+- Berkas SQL tidak disalin dari P14 pada tahap penyalinan baseline.
+- Apache dan MySQL: Tidak merespons saat diperiksa.
+- Halaman utama, tampilan profil/navigasi, dan data kontak melalui localhost: Belum dapat diuji.
+- Pemeriksaan sintaks PHP (`index.php`, `koneksi.php`, `fungsi.php`): Lulus menggunakan PHP 8.1 CLI.
+- Status struktur berkas: Berhasil; pengujian runtime belum berhasil.
+- Catatan kendala: Layanan lokal tidak aktif. Berkas P14 tetap tidak diubah.
