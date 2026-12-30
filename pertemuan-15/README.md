@@ -59,3 +59,13 @@ tidak termasuk dalam pembahasan P15.
 - Pemeriksaan sintaks PHP (`index.php`, `koneksi.php`, `fungsi.php`): Lulus menggunakan PHP 8.1 CLI.
 - Status struktur berkas: Berhasil; pengujian runtime belum berhasil.
 - Catatan kendala: Layanan lokal tidak aktif. Berkas P14 tetap tidak diubah.
+
+### Tahap B.3 - Pemeriksaan Basis Data dan Tabel Kontak
+
+- Konfigurasi aplikasi P14 yang dipertahankan: database `db_pwd_2611500016`, tabel `tbl_kontak_2611500016`.
+- Primary key: `id`, bertipe `INT`, `PRIMARY KEY`, dan `AUTO_INCREMENT` menurut dump P14.
+- Dump P14 yang diperiksa memuat tujuh record dengan ID 1 sampai 7.
+- Ketersediaan database/tabel dan jumlah record live: Belum dapat diverifikasi karena MySQL tidak merespons.
+- Tidak ada database yang diimpor atau data yang dihapus.
+- Status pemeriksaan struktur dump: Berhasil; status database live belum dapat dipastikan.
+- Catatan kendala: Layanan MySQL lokal tidak aktif saat pemeriksaan.
