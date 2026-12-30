@@ -37,3 +37,12 @@ tidak termasuk dalam pembahasan P15.
 - Fokus pengembangan: Penghapusan data melalui POST dan integrasi CRUD pada satu tabel.
 - Status: Ruang lingkup pengembangan telah dipahami.
 - Perubahan kode: Belum dilakukan pada tahap ini.
+
+### Tahap B.1 - Pemeriksaan Artefak P14
+
+- Direktori sumber: `pertemuan-14/`
+- READ, CREATE, dan UPDATE: Implementasi tersedia pada baseline P14.
+- DELETE: Belum tersedia pada baseline P14.
+- Pemeriksaan aplikasi melalui localhost: Belum dapat dilakukan; Apache/MySQL tidak merespons.
+- Status pemeriksaan runtime: Belum berhasil.
+- Catatan kendala: Layanan Laragon tidak aktif dalam lingkungan pemeriksaan ini. Berkas P14 hanya diperiksa, tidak diubah.
