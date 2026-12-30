@@ -83,5 +83,6 @@ tidak termasuk dalam pembahasan P15.
 - Pemrosesan: Validasi primary key dan MySQLi *Prepared Statement*.
 - Penanganan hasil: PRG dan *flash message* berbasis session.
 - Tujuan penghapusan: Satu record pada tabel P14 `tbl_kontak_2611500016`.
+- Urutan pemrosesan: Periksa POST, validasi `id`, jalankan DELETE `WHERE id = ?`, simpan pesan session, lalu redirect.
 - Perubahan kode: Belum dilakukan pada tahap ini.
 - Status: Alur operasi DELETE telah dipahami.
