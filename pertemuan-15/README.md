@@ -68,11 +68,13 @@ tidak termasuk dalam pembahasan P15.
 
 - Konfigurasi aplikasi P14 yang dipertahankan: database `db_pwd_2611500016`, tabel `tbl_kontak_2611500016`.
 - Primary key: `id`, bertipe `INT`, `PRIMARY KEY`, dan `AUTO_INCREMENT` menurut dump P14.
-- Dump P14 yang diperiksa memuat tujuh record dengan ID 1 sampai 7.
-- Ketersediaan database/tabel dan jumlah record live: Belum dapat diverifikasi karena MySQL tidak merespons.
-- Tidak ada database yang diimpor atau data yang dihapus.
-- Status pemeriksaan struktur dump: Berhasil; status database live belum dapat dipastikan.
-- Catatan kendala: Layanan MySQL lokal tidak aktif saat pemeriksaan.
+- Basis data live dan tabel tersedia serta dapat diakses.
+- Jumlah record saat pemeriksaan: 9.
+- ID record saat pemeriksaan: 1 sampai 9.
+- Atribut sesuai struktur P14: `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`.
+- Record uji P14/CREATE tersedia; tidak ada database atau tabel baru yang ditambahkan.
+- Status pemeriksaan: Berhasil.
+- Catatan kendala: Tidak ada.
 
 ### Tahap C - Memahami Konsep dan Alur Operasi DELETE
 
