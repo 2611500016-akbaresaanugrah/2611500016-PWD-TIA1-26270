@@ -43,9 +43,12 @@ tidak termasuk dalam pembahasan P15.
 - Direktori sumber: `pertemuan-14/`
 - READ, CREATE, dan UPDATE: Implementasi tersedia pada baseline P14.
 - DELETE: Belum tersedia pada baseline P14.
-- Pemeriksaan aplikasi melalui localhost: Belum dapat dilakukan; Apache/MySQL tidak merespons.
-- Status pemeriksaan runtime: Belum berhasil.
-- Catatan kendala: Layanan Laragon tidak aktif dalam lingkungan pemeriksaan ini. Berkas P14 hanya diperiksa, tidak diubah.
+- Status aplikasi P14: Dapat dijalankan melalui `http://localhost/pwd/ti1a/2611500016-PWD-TIA1-26270/pertemuan-14/`.
+- Fitur READ: Berhasil menampilkan data dari tabel P14.
+- Fitur CREATE: Berhasil membuat record uji P14 pada tabel P14.
+- Fitur UPDATE: Berhasil mengubah record uji P14 dengan ID 8 menjadi nama dan data terbaru.
+- Status pemeriksaan: Berhasil.
+- Catatan kendala: Tidak ada. Artefak P14 tidak diubah.
 
 ### Tahap B.2 - Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
 
