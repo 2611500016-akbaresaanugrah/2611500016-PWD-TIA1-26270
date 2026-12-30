@@ -69,8 +69,9 @@ tidak termasuk dalam pembahasan P15.
 - Konfigurasi aplikasi P14 yang dipertahankan: database `db_pwd_2611500016`, tabel `tbl_kontak_2611500016`.
 - Primary key: `id`, bertipe `INT`, `PRIMARY KEY`, dan `AUTO_INCREMENT` menurut dump P14.
 - Basis data live dan tabel tersedia serta dapat diakses.
-- Jumlah record saat pemeriksaan: 9.
-- ID record saat pemeriksaan: 1 sampai 9.
+- Jumlah record saat pemeriksaan awal: 9.
+- Jumlah record setelah pengujian DELETE browser: 6.
+- ID record akhir yang tersimpan: 2 sampai 7.
 - Atribut sesuai struktur P14: `nama`, `email`, `semester`, `tanggal`, `jenis_pesan`, `minat`, `prodi`, dan `pesan`.
 - Record uji P14/CREATE tersedia; tidak ada database atau tabel baru yang ditambahkan.
 - Status pemeriksaan: Berhasil.
@@ -130,9 +131,11 @@ tidak termasuk dalam pembahasan P15.
 - Konfirmasi: JavaScript `confirm()`; pembatalan diuji dengan dialog dan record tetap ada setelah reload.
 - Tampilan: Tombol Edit dan Delete pada setiap record.
 - Pengujian penghapusan dan pesan flash: Berhasil.
+- Pengujian konfirmasi OK melalui peramban: Berhasil menghapus record uji dengan ID 1.
+- Pengujian konfirmasi Cancel melalui peramban: Record tetap ada dan tidak dihapus.
 - Pemeriksaan primary key tidak valid: Pesan kesalahan berhasil ditampilkan.
 - Pemeriksaan primary key yang tidak ditemukan: Pesan kesalahan berhasil ditampilkan.
-- Pemeriksaan data setelah halaman dimuat ulang: Berhasil; record uji P15 tidak muncul kembali.
+- Pemeriksaan data setelah halaman dimuat ulang: Berhasil; record dengan ID 1 tidak muncul kembali dan flash berhasil hanya ditampilkan satu kali.
 - Status: Selesai.
 
 ### H. Persiapan UAS
