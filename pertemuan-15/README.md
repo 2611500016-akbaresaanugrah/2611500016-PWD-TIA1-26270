@@ -122,3 +122,15 @@ tidak termasuk dalam pembahasan P15.
 - Penampilan pesan: Menggunakan mekanisme flash message P14.
 - Pengujian fungsional: Dilakukan pada tahap G.
 - Status: Pemeriksaan kode selesai.
+
+### G. Menambahkan Formulir DELETE
+
+- Berkas: `index.php` dan `style.css`.
+- Formulir: POST dengan nilai `aksi` dan `id`.
+- Konfirmasi: JavaScript `confirm()`; pembatalan diuji dengan dialog dan record tetap ada setelah reload.
+- Tampilan: Tombol Edit dan Delete pada setiap record.
+- Pengujian penghapusan dan pesan flash: Berhasil.
+- Pemeriksaan primary key tidak valid: Pesan kesalahan berhasil ditampilkan.
+- Pemeriksaan primary key yang tidak ditemukan: Pesan kesalahan berhasil ditampilkan.
+- Pemeriksaan data setelah halaman dimuat ulang: Berhasil; record uji P15 tidak muncul kembali.
+- Status: Selesai.
