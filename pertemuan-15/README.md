@@ -56,7 +56,7 @@ tidak termasuk dalam pembahasan P15.
 - Berkas `index.php`, `fungsi.php`, `koneksi.php`, `script.js`, dan `style.css`: Tersedia.
 - Direktori `img/` dan `foto-profil.jpg`: Tersedia.
 - README P15: Tersedia.
-- Berkas SQL tidak disalin dari P14 pada tahap penyalinan baseline.
+- Berkas SQL tidak disalin pada tahap penyalinan baseline; berkas `db_pwd_nim.sql` diekspor setelah pengujian P15.
 - Apache: Berjalan dan berhasil merespons permintaan aplikasi P14/P15.
 - MySQL: Berjalan dan dapat diakses melalui MySQL CLI Laragon.
 - Alamat aplikasi P15: `http://localhost/pwd/ti1a/2611500016-PWD-TIA1-26270/pertemuan-15/`.
@@ -143,3 +143,14 @@ tidak termasuk dalam pembahasan P15.
 - Lingkungan pengerjaan: Laragon dan localhost.
 - Pengumpulan: Repositori GitHub dan LMS.
 - Status: Persiapan teknis dan materi telah diperiksa.
+
+### I. Penugasan Pertemuan 15
+
+- Baseline P14 dipertahankan tanpa perubahan.
+- Formulir DELETE tersedia pada setiap record dengan metode POST dan konfirmasi JavaScript.
+- Primary key `id` divalidasi sebelum DELETE dijalankan.
+- Penghapusan menggunakan MySQLi Prepared Statement dengan `WHERE id = ?`.
+- PRG dan flash message berhasil diterapkan.
+- CREATE, READ, UPDATE, dan DELETE telah diuji pada aplikasi P15.
+- Basis data diekspor ke `db_pwd_nim.sql`.
+- Status akhir: Selesai.
