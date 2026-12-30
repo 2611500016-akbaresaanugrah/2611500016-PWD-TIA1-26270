@@ -57,11 +57,12 @@ tidak termasuk dalam pembahasan P15.
 - Direktori `img/` dan `foto-profil.jpg`: Tersedia.
 - README P15: Tersedia.
 - Berkas SQL tidak disalin dari P14 pada tahap penyalinan baseline.
-- Apache dan MySQL: Tidak merespons saat diperiksa.
-- Halaman utama, tampilan profil/navigasi, dan data kontak melalui localhost: Belum dapat diuji.
-- Pemeriksaan sintaks PHP (`index.php`, `koneksi.php`, `fungsi.php`): Lulus menggunakan PHP 8.1 CLI.
-- Status struktur berkas: Berhasil; pengujian runtime belum berhasil.
-- Catatan kendala: Layanan lokal tidak aktif. Berkas P14 tetap tidak diubah.
+- Apache: Berjalan dan berhasil merespons permintaan aplikasi P14/P15.
+- MySQL: Berjalan dan dapat diakses melalui MySQL CLI Laragon.
+- Alamat aplikasi P15: `http://localhost/pwd/ti1a/2611500016-PWD-TIA1-26270/pertemuan-15/`.
+- Pemeriksaan sintaks PHP (`index.php`, `koneksi.php`, `fungsi.php`): Lulus.
+- Status struktur berkas dan lingkungan: Berhasil.
+- Catatan kendala: Tidak ada. Berkas P14 tetap tidak diubah.
 
 ### Tahap B.3 - Pemeriksaan Basis Data dan Tabel Kontak
 
