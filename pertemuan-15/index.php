@@ -77,7 +77,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $aksiForm = is_string($_POST["aksi"] ?? null) ? $_POST["aksi"] : "";
   $idUpdate = null;
 
-  if (!in_array($aksiForm, ["tambah", "update"], true)) {
+  if (!in_array($aksiForm, ["tambah", "update", "hapus"], true)) {
     $_SESSION["form_errors"] = [
       "Aksi formulir tidak valid. Tidak ada perubahan data yang dilakukan."
     ];
